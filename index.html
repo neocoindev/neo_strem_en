@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO Stream - Responsive Presentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F7F8FA;
+            overflow-x: hidden;
+        }
+
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 12px;
+            padding: 64px;
+            margin-bottom: 40px;
+            min-height: 600px;
+            box-shadow: 0 4px 20px rgba(10, 42, 90, 0.08);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0A2A5A 0%, #00F5D4 100%);
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 24px;
+            right: 32px;
+            font-size: 14px;
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 56px;
+            font-weight: 600;
+            color: #0A2A5A;
+            margin-bottom: 24px;
+            line-height: 1.2;
+            transition: all 0.4s ease;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 600;
+            color: #1E488F;
+            margin-bottom: 32px;
+            line-height: 1.3;
+            transition: all 0.4s ease;
+        }
+
+        h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: #00F5D4;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: #6B7280;
+            margin-bottom: 48px;
+            font-weight: 300;
+        }
+
+        .text-primary {
+            font-size: 18px;
+            color: #111827;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .text-secondary {
+            font-size: 16px;
+            color: #6B7280;
+            line-height: 1.5;
+        }
+
+        /* Title Slide */
+        .title-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0A2A5A 0%, #1E488F 100%);
+            color: white;
+        }
+
+        .title-slide h1 {
+            color: white;
+            font-size: 72px;
+            margin-bottom: 24px;
+        }
+
+        .title-slide .subtitle {
+            color: #D6E0F3;
+            font-size: 24px;
+            margin-bottom: 64px;
+        }
+
+        .company-info {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin-top: 64px;
+            width: 100%;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 32px;
+            border-radius: 12px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .info-card h3 {
+            font-size: 36px;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .info-card p {
+            color: #D6E0F3;
+            font-size: 16px;
+        }
+
+        /* Grid Layouts */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: start;
+        }
+
+        .three-column {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        /* Cards */
+        .card {
+            background: #F7F8FA;
+            padding: 32px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(10, 42, 90, 0.1);
+            border-color: #D6E0F3;
+        }
+
+        .card h4 {
+            font-size: 24px;
+            color: #0A2A5A;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .card p {
+            font-size: 16px;
+            color: #111827;
+            line-height: 1.5;
+        }
+
+        /* Ecosystem visualization */
+        .ecosystem-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            margin: 48px 0;
+        }
+
+        .ecosystem-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #0A2A5A 0%, #00F5D4 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(10, 42, 90, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .ecosystem-center:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+
+        .ecosystem-company {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            background: white;
+            border: 2px solid #D6E0F3;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #0A2A5A;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .ecosystem-company:hover {
+            background: #1E488F;
+            color: white;
+            transform: scale(1.1);
+            border-color: #1E488F;
+        }
+
+        /* Financial Chart */
+        .chart-container {
+            margin: 48px 0;
+            background: #F7F8FA;
+            padding: 32px;
+            border-radius: 12px;
+        }
+
+        .growth-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 300px;
+            gap: 16px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(to top, #0A2A5A 0%, #00F5D4 100%);
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .chart-bar:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(0, 245, 212, 0.3);
+        }
+
+        .chart-label {
+            position: absolute;
+            bottom: -40px;
+            font-size: 14px;
+            color: #6B7280;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .chart-value {
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin: 48px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #0A2A5A 0%, #1E488F 100%);
+            padding: 32px;
+            border-radius: 12px;
+            text-align: center;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 245, 212, 0.2);
+        }
+
+        .stat-card h3 {
+            font-size: 36px;
+            margin-bottom: 8px;
+            color: #00F5D4;
+        }
+
+        .stat-card p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Bullet Points */
+        .bullet-list {
+            list-style: none;
+            margin: 32px 0;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 32px;
+            margin-bottom: 16px;
+            font-size: 18px;
+            color: #111827;
+            line-height: 1.6;
+            transition: all 0.2s ease;
+        }
+
+        .bullet-list li:hover {
+            color: #1E488F;
+            transform: translateX(4px);
+        }
+
+        .bullet-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 8px;
+            height: 8px;
+            background: #00F5D4;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+
+        .bullet-list li:hover::before {
+            background: #1E488F;
+            transform: scale(1.2);
+        }
+
+        /* Navigation */
+        .nav-controls {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            display: flex;
+            gap: 16px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: #0A2A5A;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #1E488F;
+            transform: translateY(-2px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .animate-in-left {
+            animation: slideInFromLeft 0.6s ease-out;
+        }
+
+        .animate-in-scale {
+            animation: fadeInScale 0.5s ease-out;
+        }
+
+        /* Responsive Design */
+        
+        /* Large Desktop (1440px and up) */
+        @media (min-width: 1440px) {
+            .presentation-container {
+                max-width: 1400px;
+                padding: 40px;
+            }
+            
+            .slide {
+                padding: 80px;
+                min-height: 700px;
+            }
+            
+            h1 { font-size: 64px; }
+            h2 { font-size: 42px; }
+            h3 { font-size: 52px; }
+            
+            .title-slide h1 { font-size: 80px; }
+            .title-slide .subtitle { font-size: 28px; }
+            
+            .company-info {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 40px;
+            }
+            
+            .two-column {
+                gap: 80px;
+            }
+            
+            .three-column {
+                gap: 40px;
+            }
+        }
+
+        /* Desktop (1024px to 1439px) */
+        @media (min-width: 1024px) and (max-width: 1439px) {
+            .presentation-container {
+                max-width: 1200px;
+                padding: 30px;
+            }
+            
+            .slide {
+                padding: 64px;
+                min-height: 600px;
+            }
+        }
+
+        /* Large Tablets (768px to 1023px) */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .presentation-container {
+                max-width: 100%;
+                padding: 20px;
+            }
+            
+            .slide {
+                padding: 48px;
+                min-height: 500px;
+                margin-bottom: 32px;
+            }
+            
+            h1 { font-size: 48px; }
+            h2 { font-size: 32px; }
+            h3 { font-size: 40px; }
+            
+            .title-slide h1 { font-size: 64px; }
+            .title-slide .subtitle { font-size: 24px; }
+            
+            .company-info {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+                margin-top: 48px;
+            }
+            
+            .info-card {
+                padding: 24px;
+            }
+            
+            .info-card h3 {
+                font-size: 32px;
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            
+            .three-column {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .ecosystem-container {
+                height: 400px;
+            }
+            
+            .ecosystem-center {
+                width: 100px;
+                height: 100px;
+                font-size: 14px;
+            }
+            
+            .ecosystem-company {
+                width: 60px;
+                height: 60px;
+                font-size: 9px;
+            }
+            
+            .nav-controls {
+                bottom: 20px;
+                right: 20px;
+                gap: 12px;
+            }
+            
+            .nav-btn {
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+        }
+
+        /* Small Tablets and Large Phones (480px to 767px) */
+        @media (min-width: 480px) and (max-width: 767px) {
+            .presentation-container {
+                max-width: 100%;
+                padding: 16px;
+            }
+            
+            .slide {
+                padding: 32px;
+                min-height: 450px;
+                margin-bottom: 24px;
+            }
+            
+            h1 { font-size: 40px; }
+            h2 { font-size: 28px; }
+            h3 { font-size: 36px; }
+            
+            .title-slide {
+                padding: 48px 32px;
+            }
+            
+            .title-slide h1 { 
+                font-size: 48px; 
+                margin-bottom: 16px;
+            }
+            
+            .title-slide .subtitle { 
+                font-size: 20px; 
+                margin-bottom: 48px;
+            }
+            
+            .company-info {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin-top: 32px;
+            }
+            
+            .info-card {
+                padding: 20px;
+            }
+            
+            .info-card h3 {
+                font-size: 28px;
+            }
+            
+            .info-card p {
+                font-size: 14px;
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            
+            .three-column {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+                margin: 32px 0;
+            }
+            
+            .stat-card {
+                padding: 24px;
+            }
+            
+            .stat-card h3 {
+                font-size: 28px;
+            }
+            
+            .stat-card p {
+                font-size: 13px;
+            }
+            
+            .card {
+                padding: 24px;
+            }
+            
+            .card h4 {
+                font-size: 20px;
+            }
+            
+            .card p {
+                font-size: 15px;
+            }
+            
+            .bullet-list li {
+                font-size: 16px;
+                padding-left: 24px;
+                margin-bottom: 12px;
+            }
+            
+            .bullet-list li::before {
+                width: 6px;
+                height: 6px;
+                top: 10px;
+            }
+            
+            .chart-container {
+                padding: 24px;
+                margin: 32px 0;
+            }
+            
+            .growth-chart {
+                height: 250px;
+                gap: 12px;
+            }
+            
+            .chart-value {
+                font-size: 14px;
+                padding: 12px;
+            }
+            
+            .chart-label {
+                font-size: 12px;
+                bottom: -32px;
+            }
+            
+            .ecosystem-container {
+                height: 350px;
+                margin: 32px 0;
+            }
+            
+            .ecosystem-center {
+                width: 80px;
+                height: 80px;
+                font-size: 12px;
+            }
+            
+            .ecosystem-company {
+                width: 50px;
+                height: 50px;
+                font-size: 8px;
+            }
+            
+            .timeline {
+                margin: 32px 0;
+            }
+            
+            .timeline-item {
+                margin-bottom: 32px;
+            }
+            
+            .timeline-content {
+                margin: 0 20px;
+                padding: 20px;
+            }
+            
+            .timeline-year {
+                font-size: 20px;
+            }
+            
+            .nav-controls {
+                bottom: 16px;
+                right: 16px;
+                gap: 8px;
+            }
+            
+            .nav-btn {
+                padding: 8px 16px;
+                font-size: 12px;
+                min-width: 80px;
+            }
+        }
+
+        /* Mobile Phones (320px to 479px) */
+        @media (max-width: 479px) {
+            .presentation-container {
+                max-width: 100%;
+                padding: 12px;
+            }
+            
+            .slide {
+                padding: 24px;
+                min-height: 400px;
+                margin-bottom: 20px;
+            }
+            
+            .slide-number {
+                top: 16px;
+                right: 20px;
+                font-size: 12px;
+            }
+            
+            h1 { font-size: 32px; }
+            h2 { font-size: 24px; }
+            h3 { font-size: 28px; }
+            
+            .subtitle {
+                font-size: 16px;
+                margin-bottom: 32px;
+            }
+            
+            .text-primary {
+                font-size: 16px;
+                margin-bottom: 20px;
+            }
+            
+            .text-secondary {
+                font-size: 14px;
+            }
+            
+            .title-slide {
+                padding: 32px 20px;
+            }
+            
+            .title-slide h1 { 
+                font-size: 36px; 
+                margin-bottom: 16px;
+                line-height: 1.1;
+            }
+            
+            .title-slide .subtitle { 
+                font-size: 18px; 
+                margin-bottom: 32px;
+                line-height: 1.3;
+            }
+            
+            .company-info {
+                grid-template-columns: 1fr;
+                gap: 16px;
+                margin-top: 24px;
+            }
+            
+            .info-card {
+                padding: 16px;
+            }
+            
+            .info-card h3 {
+                font-size: 24px;
+            }
+            
+            .info-card p {
+                font-size: 13px;
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .three-column {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                margin: 24px 0;
+            }
+            
+            .stat-card {
+                padding: 20px;
+            }
+            
+            .stat-card h3 {
+                font-size: 24px;
+            }
+            
+            .stat-card p {
+                font-size: 12px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .card h4 {
+                font-size: 18px;
+                margin-bottom: 12px;
+            }
+            
+            .card p {
+                font-size: 14px;
+            }
+            
+            .bullet-list {
+                margin: 20px 0;
+            }
+            
+            .bullet-list li {
+                font-size: 15px;
+                padding-left: 20px;
+                margin-bottom: 10px;
+                line-height: 1.4;
+            }
+            
+            .bullet-list li::before {
+                width: 6px;
+                height: 6px;
+                top: 8px;
+            }
+            
+            .chart-container {
+                padding: 20px;
+                margin: 24px 0;
+            }
+            
+            .growth-chart {
+                height: 200px;
+                gap: 8px;
+            }
+            
+            .chart-bar {
+                border-radius: 6px 6px 0 0;
+            }
+            
+            .chart-value {
+                font-size: 12px;
+                padding: 8px;
+            }
+            
+            .chart-label {
+                font-size: 11px;
+                bottom: -24px;
+            }
+            
+            .ecosystem-container {
+                height: 300px;
+                margin: 20px 0;
+            }
+            
+            .ecosystem-center {
+                width: 60px;
+                height: 60px;
+                font-size: 10px;
+            }
+            
+            .ecosystem-company {
+                width: 40px;
+                height: 40px;
+                font-size: 7px;
+            }
+            
+            .timeline {
+                margin: 24px 0;
+            }
+            
+            .timeline::before {
+                left: 20px;
+                transform: none;
+            }
+            
+            .timeline-item {
+                flex-direction: column !important;
+                margin-bottom: 24px;
+                padding-left: 40px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                flex-direction: column !important;
+            }
+            
+            .timeline-content {
+                margin: 0;
+                margin-top: 20px;
+                padding: 16px;
+            }
+            
+            .timeline-dot {
+                left: 20px;
+                top: 16px;
+                transform: none;
+                width: 12px;
+                height: 12px;
+            }
+            
+            .timeline-year {
+                font-size: 18px;
+            }
+            
+            .nav-controls {
+                bottom: 12px;
+                right: 12px;
+                gap: 6px;
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                padding: 8px 12px;
+                font-size: 11px;
+                min-width: 90px;
+            }
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .card:hover, .stat-card:hover, .info-card:hover {
+                transform: none;
+            }
+            
+            .chart-bar:hover {
+                transform: none;
+            }
+            
+            .ecosystem-company:hover {
+                transform: none;
+            }
+            
+            .ecosystem-company:active {
+                transform: scale(0.95);
+                background: #1E488F;
+                color: white;
+                border-color: #1E488F;
+            }
+            
+            /* Improve touch targets */
+            .card, .stat-card, .info-card, .nav-btn, .chart-bar, .ecosystem-company {
+                min-height: 44px;
+                min-width: 44px;
+            }
+            
+            /* Better text readability on small screens */
+            .subtitle, .text-primary, .text-secondary {
+                text-rendering: optimizeLegibility;
+            }
+            
+            /* Optimize animations for touch */
+            .animate-in {
+                animation-duration: 0.3s;
+            }
+        }
+        
+        /* Landscape mobile optimization */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .presentation-container {
+                padding: 8px;
+            }
+            
+            .slide {
+                padding: 16px;
+                min-height: 100vh;
+                margin-bottom: 16px;
+            }
+            
+            .title-slide {
+                padding: 16px;
+                min-height: 100vh;
+            }
+            
+            .company-info {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                margin-top: 16px;
+            }
+            
+            .info-card {
+                padding: 12px;
+            }
+            
+            .info-card h3 {
+                font-size: 20px;
+            }
+            
+            h1 { font-size: 24px; }
+            h2 { font-size: 20px; }
+            h3 { font-size: 22px; }
+            
+            .subtitle {
+                font-size: 14px;
+                margin-bottom: 16px;
+            }
+            
+            .text-primary {
+                font-size: 14px;
+                margin-bottom: 12px;
+            }
+            
+            .two-column, .three-column {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .bullet-list li {
+                font-size: 14px;
+                margin-bottom: 8px;
+            }
+            
+            .nav-controls {
+                bottom: 8px;
+                right: 8px;
+                flex-direction: row;
+            }
+        }
+        
+        /* High DPI displays */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .slide {
+                box-shadow: 0 2px 10px rgba(10, 42, 90, 0.08);
+            }
+            
+            .card, .stat-card, .info-card {
+                box-shadow: 0 2px 12px rgba(10, 42, 90, 0.1);
+            }
+        }
+        
+        /* Accessibility improvements */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .animate-in {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+        
+        /* Focus styles for accessibility */
+        @media (hover: none) and (pointer: coarse) {
+            .nav-btn:focus {
+                outline: 2px solid #00F5D4;
+                outline-offset: 2px;
+            }
+            
+            .card:focus {
+                outline: 2px solid #1E488F;
+                outline-offset: 2px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .presentation-container {
+                padding: 0;
+            }
+            .slide {
+                page-break-after: always;
+                margin-bottom: 0;
+                box-shadow: none;
+            }
+            .nav-controls {
+                display: none;
+            }
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            margin: 48px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #D6E0F3;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: #F7F8FA;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 0 32px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(10, 42, 90, 0.1);
+        }
+
+        .timeline-year {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0A2A5A;
+            margin-bottom: 8px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 24px;
+            width: 16px;
+            height: 16px;
+            background: #00F5D4;
+            border: 4px solid white;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-dot {
+            background: #1E488F;
+            transform: translateX(-50%) scale(1.2);
+        }
+
+        /* Table styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background-color: rgba(0, 245, 212, 0.05);
+        }
+
+        /* Additional minimal animations */
+        h1:hover, h2:hover, h3:hover {
+            color: #1E488F;
+        }
+
+        .card, .stat-card, .info-card {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide title-slide animate-in">
+            <h1>NEO Stream</h1>
+            <div class="subtitle">International Money Transfer System<br>Future of Global Finance Ecosystem</div>
+            
+            <div class="company-info">
+                <div class="info-card">
+                    <h3>$6.5B</h3>
+                    <p>Target Capitalization 2029</p>
+                </div>
+                <div class="info-card">
+                    <h3>33+</h3>
+                    <p>Companies in Ecosystem</p>
+                </div>
+                <div class="info-card">
+                    <h3>2027</h3>
+                    <p>Planned IPO Year</p>
+                </div>
+                <div class="info-card">
+                    <h3>UAE</h3>
+                    <p>Main Location</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Problem Statement -->
+        <div class="slide animate-in">
+            <div class="slide-number">02</div>
+            <h2>International Money Transfer Market Problem</h2>
+            <div class="subtitle">Inefficiency of traditional systems affects billions of people</div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>$150B</h3>
+                    <p>Market Size 2025</p>
+                </div>
+                <div class="stat-card">
+                    <h3>3-7%</h3>
+                    <p>Average Commission</p>
+                </div>
+                <div class="stat-card">
+                    <h3>3-7 days</h3>
+                    <p>Processing Time</p>
+                </div>
+                <div class="stat-card">
+                    <h3>65%</h3>
+                    <p>Unbanked Population</p>
+                </div>
+            </div>
+
+            <div class="two-column">
+                <div>
+                    <h4 style="color: #0A2A5A; margin-bottom: 24px; font-size: 24px;">Key Problems</h4>
+                    <ul class="bullet-list">
+                        <li>High fees for international transfers</li>
+                        <li>Long transaction processing times</li>
+                        <li>Limited coverage of developing markets</li>
+                        <li>Complex compliance procedures</li>
+                        <li>Lack of integrated solutions</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>NEO Stream Opportunity</h4>
+                    <p class="text-primary">The global money transfer market is ready for transformation. We offer a complete fintech services ecosystem that revolutionizes international money transfers through an integrated platform of 33+ companies.</p>
+                    <p class="text-secondary">Our solution reduces fees to 0.5-2% and cuts transfer time to seconds.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Solution Overview -->
+        <div class="slide animate-in">
+            <div class="slide-number">03</div>
+            <h2>NEO Stream: Ecosystem Solution</h2>
+            <div class="subtitle">Revolutionary approach to international money transfers</div>
+            
+            <div class="two-column">
+                <div>
+                    <h4 style="color: #0A2A5A; margin-bottom: 24px; font-size: 24px;">Our Approach</h4>
+                    <ul class="bullet-list">
+                        <li>Integrated ecosystem of 33+ companies</li>
+                        <li>Support for all fiat currencies and cryptocurrencies</li>
+                        <li>Unlimited transfers 24/7</li>
+                        <li>60-80% fee reduction</li>
+                        <li>Instant international transfers</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Competitive Advantage</h4>
+                    <p class="text-primary">Unlike traditional money transfer services that focus on individual transactions, we create a comprehensive ecosystem that integrates all aspects of financial services.</p>
+                    <div style="margin-top: 24px;">
+                        <div style="background: #00F5D4; color: white; padding: 16px; border-radius: 8px; text-align: center; font-weight: 700;">
+                            60-80% Savings on Fees
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Market Size -->
+        <div class="slide animate-in">
+            <div class="slide-number">04</div>
+            <h2>Market Opportunity</h2>
+            <div class="subtitle">Huge addressable market with sustainable growth</div>
+            
+            <div class="chart-container">
+                <h4 style="color: #0A2A5A; margin-bottom: 32px; text-align: center;">NEO Stream Transaction Volume Growth Forecast</h4>
+                <div class="growth-chart">
+                    <div class="chart-bar" style="height: 15%;">
+                        <div class="chart-value">$200M</div>
+                        <div class="chart-label">2025</div>
+                    </div>
+                    <div class="chart-bar" style="height: 25%;">
+                        <div class="chart-value">$150B</div>
+                        <div class="chart-label">2026</div>
+                    </div>
+                    <div class="chart-bar" style="height: 40%;">
+                        <div class="chart-value">$600B</div>
+                        <div class="chart-label">2027</div>
+                    </div>
+                    <div class="chart-bar" style="height: 60%;">
+                        <div class="chart-value">$1T</div>
+                        <div class="chart-label">2028</div>
+                    </div>
+                    <div class="chart-bar" style="height: 100%;">
+                        <div class="chart-value">$3.5T</div>
+                        <div class="chart-label">2029</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="three-column" style="margin: 48px 0;">
+                <div class="card">
+                    <h4>TAM</h4>
+                    <h3 style="color: #0A2A5A;">$800B</h3>
+                    <p>Global money transfer market</p>
+                </div>
+                <div class="card">
+                    <h4>Target Share</h4>
+                    <h3 style="color: #1E488F;">5%</h3>
+                    <p>Market share by 2029</p>
+                </div>
+                <div class="card">
+                    <h4>Target Volume</h4>
+                    <h3 style="color: #00F5D4;">$3.5T</h3>
+                    <p>Transaction volume by 2029</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Ecosystem Visualization -->
+        <div class="slide animate-in">
+            <div class="slide-number">05</div>
+            <h2>NEO Ecosystem</h2>
+            <div class="subtitle">33+ companies creating an integrated financial ecosystem</div>
+            
+            <div class="ecosystem-container">
+                <div class="ecosystem-center">NEO<br>Stream</div>
+                
+                <!-- Core Financial -->
+                <div class="ecosystem-company" style="top: 5%; left: 15%;">NEO Bit</div>
+                <div class="ecosystem-company" style="top: 5%; left: 85%;">NEO Exchange</div>
+                <div class="ecosystem-company" style="top: 45%; left: 3%;">NEO Wallet</div>
+                <div class="ecosystem-company" style="top: 45%; left: 92%;">NEO Bank</div>
+                <div class="ecosystem-company" style="top: 95%; left: 15%;">NEO P2P</div>
+                <div class="ecosystem-company" style="top: 95%; left: 85%;">NEO Chain</div>
+                
+                <!-- Digital Services -->
+                <div class="ecosystem-company" style="top: 12%; left: 35%;">NEO Chat</div>
+                <div class="ecosystem-company" style="top: 12%; left: 60%;">NEO Live</div>
+                <div class="ecosystem-company" style="top: 25%; left: 10%;">NEO Life</div>
+                <div class="ecosystem-company" style="top: 25%; left: 85%;">NEO Labs</div>
+                
+                <!-- Real Economy -->
+                <div class="ecosystem-company" style="top: 75%; left: 8%;">NEO Taxi</div>
+                <div class="ecosystem-company" style="top: 75%; left: 87%;">NEO Express</div>
+                <div class="ecosystem-company" style="top: 90%; left: 25%;">NEO Travel</div>
+                <div class="ecosystem-company" style="top: 90%; left: 70%;">NEO Club</div>
+                
+                <!-- Manufacturing & Retail -->
+                <div class="ecosystem-company" style="top: 18%; left: 75%;">NEO Energy</div>
+                <div class="ecosystem-company" style="top: 82%; left: 45%;">NEO Med</div>
+                <div class="ecosystem-company" style="top: 60%; left: 12%;">NEO Agro</div>
+                <div class="ecosystem-company" style="top: 60%; left: 83%;">NEO Motors</div>
+                
+                <!-- Additional Ecosystem Companies -->
+                <div class="ecosystem-company" style="top: 20%; left: 50%;">NEO Logy</div>
+                <div class="ecosystem-company" style="top: 30%; left: 25%;">NEO Center</div>
+                <div class="ecosystem-company" style="top: 30%; left: 75%;">NEO Bonus</div>
+                <div class="ecosystem-company" style="top: 50%; left: 25%;">NEO Vita</div>
+                <div class="ecosystem-company" style="top: 50%; left: 70%;">NEO Milk</div>
+                <div class="ecosystem-company" style="top: 70%; left: 25%;">NEO Text</div>
+                <div class="ecosystem-company" style="top: 70%; left: 75%;">NEO Choco</div>
+                <div class="ecosystem-company" style="top: 85%; left: 45%;">NEO Park</div>
+                <div class="ecosystem-company" style="top: 15%; left: 45%;">NEO Resort</div>
+                <div class="ecosystem-company" style="top: 5%; left: 50%;">NEO Film</div>
+                <div class="ecosystem-company" style="top: 95%; left: 50%;">NEO Const</div>
+                <div class="ecosystem-company" style="top: 40%; left: 5%;">NEO and Co</div>
+            </div>
+
+            <div style="text-align: center; margin-top: 48px;">
+                <p class="text-primary">Complete financial services ecosystem: from transfers to custodial solutions</p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Financial Projections -->
+        <div class="slide animate-in">
+            <div class="slide-number">06</div>
+            <h2>Financial Projections</h2>
+            <div class="subtitle">Aggressive growth trajectory to IPO 2027</div>
+            
+            <div class="chart-container">
+                <h4 style="color: #0A2A5A; margin-bottom: 32px; text-align: center;">Capitalization Forecast</h4>
+                <div class="growth-chart">
+                    <div class="chart-bar" style="height: 8%;">
+                        <div class="chart-value">$50M</div>
+                        <div class="chart-label">2025</div>
+                    </div>
+                    <div class="chart-bar" style="height: 20%;">
+                        <div class="chart-value">$650M</div>
+                        <div class="chart-label">2026</div>
+                    </div>
+                    <div class="chart-bar" style="height: 35%;">
+                        <div class="chart-value">$1.5B</div>
+                        <div class="chart-label">2027 IPO</div>
+                    </div>
+                    <div class="chart-bar" style="height: 55%;">
+                        <div class="chart-value">$3B</div>
+                        <div class="chart-label">2028</div>
+                    </div>
+                    <div class="chart-bar" style="height: 100%;">
+                        <div class="chart-value">$6.5B</div>
+                        <div class="chart-label">2029</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="two-column" style="margin-top: 64px;">
+                <div>
+                    <h4 style="color: #0A2A5A; margin-bottom: 24px;">Key Metrics</h4>
+                    <ul class="bullet-list">
+                        <li>Capitalization growth: 13,000% over 4 years</li>
+                        <li>Transaction volume: $200M → $3.5T</li>
+                        <li>Country coverage: 100+</li>
+                        <li>Clients: 500M+ individual, 200K+ corporate</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Path to IPO 2027</h4>
+                    <p class="text-primary">The company demonstrates exceptional growth rates with a projected capitalization of $1.5B at IPO in 2027. Expected revenue growth from $10M to $500M+ by 2027.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Global Coverage -->
+        <div class="slide animate-in">
+            <div class="slide-number">07</div>
+            <h2>Global Coverage</h2>
+            <div class="subtitle">Unprecedented market reach</div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>100+</h3>
+                    <p>Service Countries</p>
+                </div>
+                <div class="stat-card">
+                    <h3>30,000+</h3>
+                    <p>Offices in CIS</p>
+                </div>
+                <div class="stat-card">
+                    <h3>500,000+</h3>
+                    <p>Service Points</p>
+                </div>
+                <div class="stat-card">
+                    <h3>500M+</h3>
+                    <p>Potential Clients</p>
+                </div>
+            </div>
+
+            <div class="three-column" style="margin: 48px 0;">
+                <div class="card">
+                    <h4>Individual Clients</h4>
+                    <h3 style="color: #0A2A5A;">500M+</h3>
+                    <p>Individuals needing international transfers</p>
+                </div>
+                <div class="card">
+                    <h4>Corporate Clients</h4>
+                    <h3 style="color: #1E488F;">200K+</h3>
+                    <p>Small and medium business, international companies</p>
+                </div>
+                <div class="card">
+                    <h4>Financial Institutions</h4>
+                    <h3 style="color: #00F5D4;">1000+</h3>
+                    <p>Banks, payment systems, fintech companies</p>
+                </div>
+            </div>
+
+            <div class="two-column">
+                <div>
+                    <h4 style="color: #0A2A5A; margin-bottom: 24px;">Key Advantages</h4>
+                    <ul class="bullet-list">
+                        <li>Registration in UAE - international financial center</li>
+                        <li>Compliance with international standards</li>
+                        <li>Multilingual support</li>
+                        <li>24/7 transaction processing</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Technical Capabilities</h4>
+                    <p class="text-primary">Unlimited volume transfers 24/7, support for all fiat currencies of the world, popular cryptocurrencies and digital bonds.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Shareholders -->
+        <div class="slide animate-in">
+            <div class="slide-number">08</div>
+            <h2>Shareholders and Partners</h2>
+            <div class="subtitle">Strong foundation with international partners</div>
+            
+            <div class="two-column">
+                <div>
+                    <h4 style="color: #0A2A5A; margin-bottom: 24px;">Current Shareholders</h4>
+                    <ul class="bullet-list">
+                        <li>NEO Fund (founder)</li>
+                        <li>NEO Bit (cryptocurrency exchange)</li>
+                        <li>NEO Exchange (crypto exchange)</li>
+                        <li>NEO Wallet (digital wallet)</li>
+                        <li>NEO Life (native cryptocurrency)</li>
+                        <li>NEO Bank (banking services)</li>
+                        <li>NEO Chat (messenger)</li>
+                        <li>NEO Live (social network)</li>
+                        <li>NEO Chain (blockchain platform)</li>
+                        <li>+ 24 other ecosystem companies</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #0A2A5A; margin-bottom: 24px;">Joining from 2026</h4>
+                    <ul class="bullet-list">
+                        <li>Zand Bank (international bank)</li>
+                        <li>Mashrek (regional bank)</li>
+                        <li>Muamalat Bank (Islamic bank)</li>
+                        <li>Black Rock (largest investment fund)</li>
+                        <li>Pictet Group (private bank of Switzerland)</li>
+                        <li>+ potential strategic investors</li>
+                    </ul>
+                    <div style="background: #F7F8FA; padding: 24px; border-radius: 8px; margin-top: 24px;">
+                        <h4 style="color: #0A2A5A; margin-bottom: 8px;">Strategic Partnership</h4>
+                        <p class="text-secondary">Attracting the largest international banks and investment funds ensures a stable foundation for global expansion</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Technology Platform -->
+        <div class="slide animate-in">
+            <div class="slide-number">09</div>
+            <h2>Technology Platform</h2>
+            <div class="subtitle">Scalable and secure infrastructure</div>
+            
+            <div class="two-column">
+                <div>
+                    <h4 style="color: #0A2A5A; margin-bottom: 24px;">Core Technologies</h4>
+                    <ul class="bullet-list">
+                        <li>NEO Chain blockchain platform</li>
+                        <li>Microservices architecture</li>
+                        <li>Real-time settlement system</li>
+                        <li>AI fraud detection</li>
+                        <li>Cloud scaling</li>
+                        <li>API for bank integration</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #0A2A5A; margin-bottom: 24px;">Security and Compliance</h4>
+                    <ul class="bullet-list">
+                        <li>International KYC/AML standards</li>
+                        <li>GDPR for European clients</li>
+                        <li>PCI DSS for payment data</li>
+                        <li>Cryptocurrency regulation</li>
+                        <li>Multi-level security system</li>
+                        <li>Automated compliance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="margin-top: 48px;">
+                <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr);">
+                    <div class="stat-card">
+                        <h3>99.9%</h3>
+                        <p>System Availability</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>< 1 min</h3>
+                        <p>Transfer Time</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>0.5-2%</h3>
+                        <p>Commission Size</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>24/7</h3>
+                        <p>Customer Support</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Investment Opportunity -->
+        <div class="slide animate-in">
+            <div class="slide-number">10</div>
+            <h2>Investment Opportunity</h2>
+            <div class="subtitle">Early stage with exceptional potential</div>
+            
+            <div style="text-align: center; margin: 64px 0;">
+                <div style="background: linear-gradient(135deg, #0A2A5A 0%, #00F5D4 100%); color: white; padding: 48px; border-radius: 16px; margin-bottom: 48px;">
+                    <h3 style="color: white; font-size: 48px; margin-bottom: 16px;">Raising Series A Round</h3>
+                    <p style="font-size: 24px; margin-bottom: 32px;">$20M for scaling to 50+ countries</p>
+                    
+                    <div class="three-column" style="margin-top: 32px;">
+                        <div>
+                            <div style="font-size: 36px; font-weight: 700; margin-bottom: 8px;">3000%</div>
+                            <p>Potential return by 2027</p>
+                        </div>
+                        <div>
+                            <div style="font-size: 36px; font-weight: 700; margin-bottom: 8px;">$1.5B</div>
+                            <p>Valuation at IPO 2027</p>
+                        </div>
+                        <div>
+                            <div style="font-size: 36px; font-weight: 700; margin-bottom: 8px;">33+</div>
+                            <p>Ecosystem companies</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="card">
+                        <h4>What We Raise</h4>
+                        <ul class="bullet-list">
+                            <li>$20M equity financing</li>
+                            <li>15-20% equity stake</li>
+                            <li>$100M pre-money valuation</li>
+                            <li>Board seat</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Use of Funds</h4>
+                        <ul class="bullet-list">
+                            <li>40% - Technology and development</li>
+                            <li>30% - Marketing and customer acquisition</li>
+                            <li>20% - Team and experts</li>
+                            <li>10% - Compliance and licensing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: #F7F8FA; padding: 32px; border-radius: 12px; text-align: center;">
+                <h4 style="color: #0A2A5A; margin-bottom: 16px;">Next Steps</h4>
+                <p class="text-primary">Schedule a meeting with our team to discuss details of the investment proposal</p>
+                <div style="margin-top: 24px;">
+                    <p style="font-size: 18px; color: #1E488F; font-weight: 600;">NEO Fund | UAE, Dubai</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Contact Information -->
+        <div class="slide animate-in">
+            <div class="slide-number">11</div>
+            <h2>Contacts and Next Steps</h2>
+            <div class="subtitle">Let's discuss your participation in the future of global finance</div>
+            
+            <div class="two-column">
+                <div>
+                    <h4 style="color: #0A2A5A; margin-bottom: 24px;">Investment Inquiries</h4>
+                    <div class="card">
+                        <h4>Founder</h4>
+                        <p class="text-primary" style="color: #1E488F; font-size: 20px;">NEO Fund</p>
+                        <p class="text-secondary">UAE, Dubai</p>
+                    </div>
+                    <div class="card" style="margin-top: 16px;">
+                        <h4>Management Company</h4>
+                        <p class="text-primary" style="color: #1E488F; font-size: 20px;">NEO and Co</p>
+                        <p class="text-secondary">Corporate Management</p>
+                    </div>
+                    <div class="card" style="margin-top: 16px;">
+                        <h4>Exchange Listing</h4>
+                        <p class="text-primary" style="color: #1E488F; font-size: 20px;">2027</p>
+                        <p class="text-secondary">Target capitalization $1.5B</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color: #0A2A5A; margin-bottom: 24px;">Additional Materials</h4>
+                    <div style="background: #F7F8FA; padding: 32px; border-radius: 12px;">
+                        <ul class="bullet-list">
+                            <li>Detailed financial model</li>
+                            <li>Technical documentation</li>
+                            <li>Competitor analysis</li>
+                            <li>Development plan to IPO 2027</li>
+                            <li>Legal documentation</li>
+                            <li>Market research reports</li>
+                        </ul>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #00F5D4 0%, #059669 100%); color: white; padding: 24px; border-radius: 12px; margin-top: 24px; text-align: center;">
+                        <h4 style="color: white; margin-bottom: 8px;">Revolution in Global Finance</h4>
+                        <p style="font-size: 18px; font-weight: 600;">Join the ecosystem of the future</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 64px; text-align: center; background: linear-gradient(135deg, #0A2A5A 0%, #1E488F 100%); color: white; padding: 48px; border-radius: 16px;">
+                <h3 style="color: white; font-size: 48px; margin-bottom: 16px;">NEO Stream</h3>
+                <p style="font-size: 24px; margin-bottom: 32px;">The future of international transfers starts today</p>
+                <p style="font-size: 18px; opacity: 0.9;">International Money Transfer System NEO Stream - Connecting World Economies</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-controls">
+        <button class="nav-btn" onclick="window.print()">Print Slides</button>
+        <button class="nav-btn" onclick="scrollToTop()">Top</button>
+    </div>
+
+    <script>
+        // Adaptive parameter system
+        function getAdaptiveParams() {
+            const width = window.innerWidth;
+            if (width <= 480) {
+                return {
+                    isMobile: true,
+                    isTablet: false,
+                    isDesktop: false,
+                    animationDelay: '0.1s',
+                    touchOptimized: true,
+                    reducedMotion: true
+                };
+            } else if (width <= 767) {
+                return {
+                    isMobile: false,
+                    isTablet: true,
+                    isDesktop: false,
+                    animationDelay: '0.15s',
+                    touchOptimized: true,
+                    reducedMotion: false
+                };
+            } else if (width <= 1023) {
+                return {
+                    isMobile: false,
+                    isTablet: true,
+                    isDesktop: false,
+                    animationDelay: '0.12s',
+                    touchOptimized: false,
+                    reducedMotion: false
+                };
+            } else {
+                return {
+                    isMobile: false,
+                    isTablet: false,
+                    isDesktop: true,
+                    animationDelay: '0.1s',
+                    touchOptimized: false,
+                    reducedMotion: false
+                };
+            }
+        }
+
+        // Handle responsive behavior
+        function handleResize() {
+            const params = getAdaptiveParams();
+            const slideElements = document.querySelectorAll('.slide');
+            const chartBars = document.querySelectorAll('.chart-bar');
+            const cards = document.querySelectorAll('.card, .stat-card, .info-card');
+            
+            // Adjust animations for mobile
+            if (params.isMobile) {
+                // Reduce number of animated elements on mobile
+                slideElements.forEach((slide, index) => {
+                    if (index > 5) { // Limit animations on mobile
+                        slide.style.animationDelay = '0s';
+                    }
+                });
+                
+                // Adjust chart interactions
+                chartBars.forEach(bar => {
+                    bar.style.pointerEvents = 'auto';
+                });
+            }
+            
+            // Touch optimizations
+            if (params.touchOptimized) {
+                // Add touch feedback
+                document.querySelectorAll('.card, .stat-card, .info-card, .chart-bar').forEach(element => {
+                    element.addEventListener('touchstart', function() {
+                        this.style.transform = 'scale(0.98)';
+                    }, { passive: true });
+                    
+                    element.addEventListener('touchend', function() {
+                        this.style.transform = '';
+                    }, { passive: true });
+                });
+            }
+            
+            // Optimize ecosystem visualization for mobile
+            if (params.isMobile) {
+                const ecosystemContainer = document.querySelector('.ecosystem-container');
+                if (ecosystemContainer) {
+                    // Adjust positioning for smaller screens
+                    document.querySelectorAll('.ecosystem-company').forEach(company => {
+                        const style = window.getComputedStyle(company);
+                        const top = style.top;
+                        const left = style.left;
+                        
+                        // Recalculate positions for better mobile layout
+                        if (parseInt(left) < 20 || parseInt(left) > 80) {
+                            company.style.transform = 'scale(0.8)';
+                        }
+                    });
+                }
+            }
+        }
+
+        // Initialize responsive behavior
+        window.addEventListener('resize', handleResize);
+        window.addEventListener('load', handleResize);
+
+        // Animation on scroll with adaptive options
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const params = getAdaptiveParams();
+                    if (!params.reducedMotion) {
+                        entry.target.classList.add('animate-in');
+                    } else {
+                        // Simplified animation for mobile
+                        entry.target.style.opacity = '1';
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe slides with adaptive behavior
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const params = getAdaptiveParams();
+            
+            slides.forEach((slide, index) => {
+                if (params.isMobile && index > 5) {
+                    // Limit initial animations on mobile
+                    slide.style.opacity = '1';
+                } else {
+                    observer.observe(slide);
+                }
+            });
+
+            // Initialize responsive behavior
+            handleResize();
+        });
+
+        // Navigation functions
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Adaptive ecosystem interaction
+        function initEcosystemInteraction() {
+            const params = getAdaptiveParams();
+            
+            document.querySelectorAll('.ecosystem-company').forEach(company => {
+                if (params.touchOptimized) {
+                    // Touch device interactions
+                    company.addEventListener('touchstart', function(e) {
+                        e.preventDefault();
+                        this.style.transform = 'scale(0.95)';
+                    }, { passive: false });
+                    
+                    company.addEventListener('touchend', function() {
+                        this.style.transform = 'scale(1)';
+                    }, { passive: true });
+                    
+                    company.addEventListener('click', function() {
+                        // Show company info on mobile
+                        this.style.background = '#1E488F';
+                        this.style.color = 'white';
+                        this.style.borderColor = '#1E488F';
+                    });
+                } else {
+                    // Desktop hover effects
+                    company.addEventListener('mouseenter', function() {
+                        this.style.transform = 'scale(1.1)';
+                    });
+                    
+                    company.addEventListener('mouseleave', function() {
+                        this.style.transform = 'scale(1)';
+                    });
+                }
+            });
+        }
+
+        // Staggered animation for cards with adaptive delays
+        function initCardAnimations() {
+            const params = getAdaptiveParams();
+            const cards = document.querySelectorAll('.card, .stat-card, .info-card');
+            
+            cards.forEach((card, index) => {
+                if (!params.reducedMotion) {
+                    const delay = parseInt(params.animationDelay.replace('s', '')) * (index % 4);
+                    card.style.animationDelay = `${delay}s`;
+                } else {
+                    // Simplified animation for mobile
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Chart interactions with touch support
+        function initChartInteractions() {
+            const params = getAdaptiveParams();
+            
+            document.querySelectorAll('.chart-bar').forEach(bar => {
+                if (params.touchOptimized) {
+                    // Touch feedback
+                    bar.addEventListener('touchstart', function() {
+                        this.style.transform = 'translateY(-4px)';
+                        this.style.boxShadow = '0 4px 12px rgba(0, 245, 212, 0.3)';
+                    }, { passive: true });
+                    
+                    bar.addEventListener('touchend', function() {
+                        this.style.transform = '';
+                        this.style.boxShadow = '';
+                    }, { passive: true });
+                } else {
+                    // Desktop hover
+                    bar.addEventListener('mouseenter', function() {
+                        this.style.transform = 'translateY(-8px)';
+                        this.style.boxShadow = '0 8px 24px rgba(0, 245, 212, 0.3)';
+                    });
+                    
+                    bar.addEventListener('mouseleave', function() {
+                        this.style.transform = '';
+                        this.style.boxShadow = '';
+                    });
+                }
+            });
+        }
+
+        // Adaptive navigation
+        function initNavigation() {
+            const params = getAdaptiveParams();
+            
+            // Keyboard navigation (disabled on mobile)
+            if (!params.isMobile) {
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+                        e.preventDefault();
+                        window.scrollBy({ top: window.innerHeight * 0.9, behavior: 'smooth' });
+                    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                        e.preventDefault();
+                        window.scrollBy({ top: -window.innerHeight * 0.9, behavior: 'smooth' });
+                    }
+                });
+            }
+            
+            // Touch swipe navigation for mobile
+            if (params.isMobile) {
+                let touchStartY = 0;
+                let touchEndY = 0;
+                
+                document.addEventListener('touchstart', function(e) {
+                    touchStartY = e.changedTouches[0].screenY;
+                }, { passive: true });
+                
+                document.addEventListener('touchend', function(e) {
+                    touchEndY = e.changedTouches[0].screenY;
+                    handleSwipe();
+                }, { passive: true });
+                
+                function handleSwipe() {
+                    const swipeThreshold = 50;
+                    const diff = touchStartY - touchEndY;
+                    
+                    if (Math.abs(diff) > swipeThreshold) {
+                        if (diff > 0) {
+                            // Swipe up - next slide
+                            window.scrollBy({ top: window.innerHeight * 0.9, behavior: 'smooth' });
+                        } else {
+                            // Swipe down - previous slide
+                            window.scrollBy({ top: -window.innerHeight * 0.9, behavior: 'smooth' });
+                        }
+                    }
+                }
+            }
+        }
+
+        // Print optimization
+        window.addEventListener('beforeprint', function() {
+            document.body.style.background = 'white';
+            // Prepare for print
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.style.pageBreakAfter = 'always';
+            });
+        });
+
+        window.addEventListener('afterprint', function() {
+            document.body.style.background = '#F7F8FA';
+        });
+
+        // Adaptive parallax effect
+        function initParallax() {
+            const params = getAdaptiveParams();
+            
+            if (!params.reducedMotion) {
+                window.addEventListener('scroll', function() {
+                    const scrolled = window.pageYOffset;
+                    const titleSlide = document.querySelector('.title-slide');
+                    if (titleSlide && scrolled < window.innerHeight) {
+                        const rate = scrolled * -0.3;
+                        titleSlide.style.transform = `translateY(${rate}px)`;
+                    }
+                });
+            }
+        }
+
+        // Initialize all adaptive features
+        document.addEventListener('DOMContentLoaded', function() {
+            initEcosystemInteraction();
+            initCardAnimations();
+            initChartInteractions();
+            initNavigation();
+            initParallax();
+        });
+
+        // Performance optimization for mobile
+        if (getAdaptiveParams().isMobile) {
+            // Reduce intersection observer frequency
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-in');
+                    }
+                });
+            }, {
+                rootMargin: '0px 0px -10px 0px',
+                threshold: 0.2
+            });
+
+            document.querySelectorAll('.slide').forEach(slide => {
+                observer.observe(slide);
+            });
+        }
+    </script>
+</body>
+</html>
